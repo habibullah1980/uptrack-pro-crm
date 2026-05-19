@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#e1fdff",
+                    "surface-container-low": "#151b2d",
+                    "surface-variant": "#2e3447",
+                    "inverse-surface": "#dce1fb",
+                    "surface-tint": "#00dbe7",
+                    "surface-container-highest": "#2e3447",
+                    "on-primary": "#00363a",
+                    "secondary": "#d1bcff",
+                    "secondary-fixed": "#e9ddff",
+                    "tertiary-fixed-dim": "#ecb2ff",
+                    "secondary-fixed-dim": "#d1bcff",
+                    "tertiary-fixed": "#f8d8ff",
+                    "outline-variant": "#3a494b",
+                    "outline": "#849495",
+                    "error-container": "#93000a",
+                    "on-tertiary": "#520071",
+                    "background": "#0c1324",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#23293c",
+                    "primary-container": "#00f2ff",
+                    "on-secondary-fixed-variant": "#5700c9",
+                    "on-primary-container": "#006a71",
+                    "on-background": "#dce1fb",
+                    "surface-bright": "#33394c",
+                    "primary-fixed-dim": "#00dbe7",
+                    "on-tertiary-fixed-variant": "#74009f",
+                    "surface": "#0c1324",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-tertiary-container": "#9b00d2",
+                    "inverse-primary": "#00696f",
+                    "tertiary": "#fff5fc",
+                    "surface-dim": "#0c1324",
+                    "on-secondary-container": "#ddcdff",
+                    "on-primary-fixed": "#002022",
+                    "on-surface-variant": "#b9cacb",
+                    "inverse-on-surface": "#2a3043",
+                    "on-tertiary-fixed": "#320047",
+                    "tertiary-container": "#f5ceff",
+                    "secondary-container": "#7000ff",
+                    "primary-fixed": "#74f5ff",
+                    "on-error": "#690005",
+                    "surface-container": "#191f31",
+                    "on-secondary-fixed": "#23005b",
+                    "on-secondary": "#3c0090",
+                    "on-surface": "#dce1fb",
+                    "surface-container-lowest": "#070d1f",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "gutter": "24px",
+                    "unit": "4px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-lg": ["Geist"],
+                    "body-md": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid transparent;
+            border-image: linear-gradient(to bottom right, rgba(255,255,255,0.15), rgba(255,255,255,0.02)) 1;
+        }
+        .inner-glow-primary {
+            box-shadow: inset 0 0 12px rgba(0, 219, 231, 0.1);
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 20px rgba(0, 219, 231, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low/60 backdrop-blur-xl border-r border-white/10 flex flex-col py-6 px-4 z-50">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-xl" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold tracking-tight text-primary leading-none">UpTrack Pro</h1>
+<p class="text-label-sm font-label-sm text-outline uppercase tracking-widest mt-1">Sales Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="dashboard">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="payments">payments</span>
+<span class="font-body-md">Sales</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary border-l-2 border-primary group" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-body-md">Add New Sale</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="leaderboard">leaderboard</span>
+<span class="font-body-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="group">group</span>
+<span class="font-body-md">Team Members</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="ads_click">ads_click</span>
+<span class="font-body-md">Targets</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-white/5 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-error" data-icon="logout">logout</span>
+<span class="font-body-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen relative bg-background">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-background/40 backdrop-blur-md border-b border-white/5 flex justify-between items-center px-8 z-40">
+<div class="flex items-center gap-4 w-96">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg pl-10 pr-4 py-2 text-body-md focus:ring-1 focus:ring-primary-container placeholder:text-outline/50 transition-all" placeholder="Search team or projects..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 border-l border-white/10 pl-6">
+<div class="text-right">
+<p class="text-body-md font-medium text-on-surface leading-none">Alex Rivera</p>
+<p class="text-label-sm font-label-sm text-outline mt-1 uppercase">Head of Sales</p>
+</div>
+<img alt="User Avatar" class="w-10 h-10 rounded-full border border-primary/20" data-alt="Close-up studio portrait of a confident male executive with short dark hair and a professional demeanor. The lighting is dramatic with cool blue rim highlights and deep shadows, reflecting a high-tech corporate environment. He is wearing a minimalist dark turtleneck, emphasizing a modern and sophisticated aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK9p40HWQ21GCUnghnqftcLFECerJsTC878qU7O4gFwXFqF16-By8ApxL5FEmz6ruDN2HKLRQMcDeMTmshto-y2yYRJEujgaQNgqZ6DhRbhgkDE3-Igbb7H72df7Zzp41eTHhUYnQusTEAdUVclYdrr5QRdljd4LvMlzOOgx3QRDSitf9emVBi-3u-4Fbym7JnyUY8-6kHu_gVltFxFkVJt60_1Nglg-ngqMC0zh37zBB4rNyZtbBeeOZfzAsd-qwMKVz4nY0VJig"/>
+</div>
+</div>
+</header>
+<!-- Page Content Layout -->
+<div class="pt-16 p-8 h-full flex gap-8">
+<!-- Left Side: Team Management -->
+<section class="flex-1 max-w-4xl">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-primary tracking-tight">Team Intelligence</h2>
+<p class="text-body-lg text-on-surface-variant mt-2">Monitor real-time performance and allocation.</p>
+</div>
+<button class="flex items-center gap-2 bg-white/5 border border-white/10 hover:border-primary/40 hover:bg-white/10 px-4 py-2 rounded-lg text-body-md font-medium transition-all group">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="person_add">person_add</span>
+                        Add Member
+                    </button>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Team Member Card -->
+<div class="glass-card p-6 rounded-xl flex items-center gap-6 group hover:translate-x-1 transition-transform duration-300">
+<img alt="Elena Vance" class="w-14 h-14 rounded-full border-2 border-primary/20" data-alt="Professional portrait of a female creative director with a minimalist style. Her expression is focused and intelligent. She is set against a dark, slightly blurred office background with subtle neon cyan lighting accents that highlight her features and create a futuristic atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS-7nBpf0ZtAekT1f52AI7ambp3InstTizcXXbyfJiswgXrA7qmUx_ufeIAL5H7CoyDoF9IvfAC74UUiB-IdaGCgsX39Sddg_k1X10ygRjQABvzHzQeNyIaHDGjiEC6zbhu0O7sd7CYWlpXipp_7NiTLdG2BJInrfoMlkmh-8yHyCXk3rcS0XE4c7ixqNrOYU7WkEZ3bKHEQFaT9W3ZB3zurvwjpwuken0EnII6MUhu8ChTX6NQfPFSxTrQHg4mrVGK9cxF0Xy_D4"/>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Elena Vance</h3>
+<p class="text-label-sm font-label-sm text-primary uppercase tracking-wider">3D Animation Specialist</p>
+</div>
+<div class="text-right">
+<p class="text-body-md font-bold text-on-primary-container bg-primary-container/20 px-2 py-0.5 rounded border border-primary-container/30">94.2%</p>
+<p class="text-label-sm font-label-sm text-outline mt-1">MONTHLY QUOTA</p>
+</div>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 94.2%"></div>
+</div>
+</div>
+</div>
+<!-- Team Member Card -->
+<div class="glass-card p-6 rounded-xl flex items-center gap-6 group hover:translate-x-1 transition-transform duration-300">
+<img alt="Marcus Thorne" class="w-14 h-14 rounded-full border-2 border-secondary/20" data-alt="Portrait of a young male web developer in a sleek modern office. The image has a high-contrast dark mode aesthetic with deep shadows and vibrant cyan and purple light reflections on his face and shoulders. He is wearing professional black attire, conveying a sense of elite technical expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-0Hcr5FL8c3XFQqRKubk4fIIjx_HXd0emsEQV0_EJoxpheh-3ByXxOOV5dBRQxj2DazsCRuf-JFEMpF_lD27qCZGV-yDyK-wZnE6alLpmO6Yfvw52JUozMQPzIrcgtAbgQtdEI28patexhaMmP-oHj5kdZfeUipA_QwA5tomJuS-c0oN__Sms2-mtVILMewSZPS1xCl_JnuY2ZggsZyO9yzZLMnOrpVIoJMDdVC0sMe3SMksW58xqMDpiItaknb_JPoLiCdFetz4"/>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Marcus Thorne</h3>
+<p class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Lead Web Developer</p>
+</div>
+<div class="text-right">
+<p class="text-body-md font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded border border-secondary/30">78.5%</p>
+<p class="text-label-sm font-label-sm text-outline mt-1">MONTHLY QUOTA</p>
+</div>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 78.5%"></div>
+</div>
+</div>
+</div>
+<!-- Team Member Card -->
+<div class="glass-card p-6 rounded-xl flex items-center gap-6 group hover:translate-x-1 transition-transform duration-300">
+<img alt="Sonia Kholi" class="w-14 h-14 rounded-full border-2 border-primary/20" data-alt="A portrait of a professional woman who is an SEO strategist. The lighting is sophisticated, with a soft cool-toned key light and a subtle warm rim light. The background is a blurred high-end tech laboratory or data center, creating a mood of absolute control and precision in a modern digital world." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANForKEWgnQXou9J_RoNEa0TJaCS6WvFavgqxUxUDkUQsC8y94ndewrLx_XepMX02Sx19g1HipYQo6JlDEdpomkNh-pkDCi7E21JkZShZSNVRGDW7T_sbGNMMDZMKARoPmVfULxoHcfPztW8eYzRGcwYjXY4ZY4HGledxRkBZHdyKTCAu9AkltB5m1YaRHwUxaeONZr_CeHdRpsNT1HAO19HKeMWauVTlB0zJ7lvVJufbylG1AGsVNxubSl9pSP_xHFfO63JqJzuU"/>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Sonia Kholi</h3>
+<p class="text-label-sm font-label-sm text-primary uppercase tracking-wider">SEO Strategist</p>
+</div>
+<div class="text-right">
+<p class="text-body-md font-bold text-on-primary-container bg-primary-container/20 px-2 py-0.5 rounded border border-primary-container/30">102%</p>
+<p class="text-label-sm font-label-sm text-outline mt-1">MONTHLY QUOTA</p>
+</div>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full shadow-[0_0_10px_rgba(0,219,231,0.5)]" style="width: 100%"></div>
+</div>
+</div>
+</div>
+<!-- Team Member Card -->
+<div class="glass-card p-6 rounded-xl flex items-center gap-6 group hover:translate-x-1 transition-transform duration-300">
+<img alt="David Chen" class="w-14 h-14 rounded-full border-2 border-outline/20" data-alt="Modern professional portrait of a male video editor. He has a creative and focused look, with the image featuring a color palette of deep navy and bright cyan neon. The lighting suggests he is in a high-end editing suite, with glowing monitors reflecting in his eyes, emphasizing a high-performance SaaS environment style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh4yyIH_bxsB4m4HVdgq7rxvbdn1p7NirPCDGoPf6UgXLsYH6D5hTMyu1NQayy6cZ_zWXvXRxvHtit6BzE9HUko47H_wvzSIpuy-v9rd1YpRVDxgs5iuGFTJqbYKxitjUD10x1CsbceCgypoCc4xmDfEew8cPrvQMBuof3I59byhzyGQW14URvmX-xZXPe6WVEOhMIJ-jt594Hx0pd53RCIYP9voIUL_FYCvlrlQPCDPvRysS5wV2IYlJMahn-LLVE9Dd6XIVzj7Q"/>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">David Chen</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Video Editor</p>
+</div>
+<div class="text-right">
+<p class="text-body-md font-bold text-on-surface-variant bg-surface-variant px-2 py-0.5 rounded border border-outline/30">42.0%</p>
+<p class="text-label-sm font-label-sm text-outline mt-1">MONTHLY QUOTA</p>
+</div>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 42%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Side: Add New Sale (Modal-style Overlay Panel) -->
+<aside class="w-[480px] h-full">
+<div class="glass-card h-full rounded-2xl flex flex-col shadow-2xl relative overflow-hidden border-t-2 border-t-primary/30">
+<!-- Light Leak Header -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+<div class="p-8 border-b border-white/5">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="add_card">add_card</span>
+</div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Add New Sale</h2>
+</div>
+<p class="text-body-md text-outline">Record a new transaction to the global ledger.</p>
+</div>
+<form class="p-8 flex-1 overflow-y-auto space-y-6">
+<!-- Client Name -->
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Client Name</label>
+<input class="w-full bg-surface-container-lowest border border-white/10 rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="e.g. Acme Corp" type="text"/>
+</div>
+<!-- Project Name -->
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Project Name</label>
+<input class="w-full bg-surface-container-lowest border border-white/10 rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="e.g. Q4 Brand Refresh" type="text"/>
+</div>
+<!-- Sales Type Dropdown -->
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Sales Type</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-white/10 rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none appearance-none">
+<option>3D Animation</option>
+<option>2D Animation</option>
+<option selected="">Web Design</option>
+<option>Web Development</option>
+<option>SEO</option>
+<option>Video Editing</option>
+<option>Graphic Design</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-outline" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Gross Amount -->
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Gross Amount</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-bold">$</span>
+<input class="w-full bg-surface-container-lowest border border-white/10 rounded-lg pl-8 pr-4 py-3 text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" type="number" value="4500"/>
+</div>
+</div>
+<!-- Deduction % -->
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Deduction %</label>
+<div class="relative">
+<input class="w-full bg-surface-variant/40 border border-white/5 text-outline rounded-lg px-4 py-3 text-body-md cursor-not-allowed" readonly="" type="text" value="15%"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-xs opacity-50" data-icon="lock">lock</span>
+</div>
+</div>
+</div>
+<!-- Auto-calculated Net Amount -->
+<div class="bg-primary/5 border border-primary/10 rounded-xl p-6 mt-4">
+<div class="flex justify-between items-center">
+<span class="text-label-sm font-label-sm text-primary uppercase tracking-widest">Net Revenue Estimate</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="info">info</span>
+</div>
+<p class="text-[32px] font-bold text-primary mt-2">$3,825.00</p>
+</div>
+<div class="pt-6">
+<button class="w-full bg-gradient-to-r from-primary to-surface-tint text-on-primary font-bold py-4 rounded-xl flex items-center justify-center gap-2 neon-glow transition-all active:scale-[0.98]" type="submit">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+                                Finalize Sale Record
+                            </button>
+<p class="text-center text-label-sm text-outline/50 mt-4 italic">Action will be logged in the global audit trail.</p>
+</div>
+</form>
+</div>
+</aside>
+</div>
+</main>
+<!-- Contextual FAB - Restricted to Dashboard/Sales (not shown on specific detail states but relevant here) -->
+<div class="fixed bottom-8 left-8 md:hidden">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</body></html>
